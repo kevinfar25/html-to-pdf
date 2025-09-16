@@ -71,6 +71,7 @@ The frontend will run on http://localhost:5173
 
 The backend exposes a single endpoint:
 
+### Local Development:
 ```
 POST http://localhost:3001/convert
 Content-Type: application/json
@@ -79,6 +80,25 @@ Content-Type: application/json
   "html": "<html>...</html>",
   "filename": "document.pdf"
 }
+```
+
+### Production API (Hosted on Render):
+```
+POST https://html-to-pdf-dwng.onrender.com/convert
+Content-Type: application/json
+
+{
+  "html": "<html>...</html>",
+  "filename": "document.pdf"
+}
+```
+
+### Example with curl:
+```bash
+curl -X POST https://html-to-pdf-dwng.onrender.com/convert \
+  -H "Content-Type: application/json" \
+  -d '{"html":"<h1>Hello World</h1>"}' \
+  --output test.pdf
 ```
 
 ## Deployment
