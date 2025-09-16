@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to PDF Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML to PDF Converter</h1>
+            <p>Convert your HTML code into a downloadable PDF document</p>
+        </header>
+
+        <div class="converter-card">
+            <form id="converter-form">
+                <div class="form-group">
+                    <label for="html-input">Enter HTML Code:</label>
+                    <textarea 
+                        id="html-input" 
+                        name="html" 
+                        placeholder="Paste your HTML code here..."
+                        rows="15"
+                        required
+                    >&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        p {
+            line-height: 1.6;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Sample Document&lt;/h1&gt;
+    &lt;p&gt;This is a sample HTML document that will be converted to PDF.&lt;/p&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Feature 1&lt;/li&gt;
+        &lt;li&gt;Feature 2&lt;/li&gt;
+        &lt;li&gt;Feature 3&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="filename">PDF Filename (optional):</label>
+                    <input 
+                        type="text" 
+                        id="filename" 
+                        name="filename" 
+                        placeholder="document.pdf"
+                        pattern=".*\.pdf$"
+                    >
+                    <small>Leave empty for default filename</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" id="convert-btn">
+                        <span id="btn-text">Convert to PDF</span>
+                        <span id="spinner" class="hidden">Converting...</span>
+                    </button>
+                    <button type="button" id="clear-btn">Clear</button>
+                </div>
+            </form>
+
+            <div id="error-message" class="error-message hidden"></div>
+            <div id="success-message" class="success-message hidden"></div>
+        </div>
+
+        <div class="info-section">
+            <h2>How it works</h2>
+            <ol>
+                <li>Paste your HTML code in the textarea above</li>
+                <li>Optionally specify a filename for your PDF</li>
+                <li>Click "Convert to PDF" to generate your document</li>
+                <li>Your PDF will automatically download</li>
+            </ol>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Supports full HTML5 and CSS3</li>
+                <li>Preserves styling and formatting</li>
+                <li>A4 page format with margins</li>
+                <li>Background colors and images included</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
