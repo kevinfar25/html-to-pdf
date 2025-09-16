@@ -38,6 +38,7 @@ app.post('/convert', async (req, res) => {
         browser = await puppeteer.launch({
             headless: true,
             defaultViewport: null,
+            executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
             args: [
                 '--no-sandbox',
                 '--disable-setuid-sandbox',
@@ -45,7 +46,9 @@ app.post('/convert', async (req, res) => {
                 '--disable-gpu',
                 '--disable-web-security',
                 '--disable-features=IsolateOrigins',
-                '--disable-site-isolation-trials'
+                '--disable-site-isolation-trials',
+                '--single-process',
+                '--no-zygote'
             ]
         });
 
